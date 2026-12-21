@@ -56,39 +56,18 @@ The primary highlight of this repository is a complete, console-based Mini Candy
 * **Compiler:** GCC / G++
 * **Environment:** VS Code
 
-## How to Compile and Run
+## Build and run a console exercise
 
-To run the Mini Candy Crush game or any of the algorithmic solutions locally, follow these steps:
+Use a terminal with Git and g++ installed. Each standalone exercise has its own
+`main` function, so compile one source file at a time. For example, to run the
+diamond exercise on Linux or macOS with GCC installed:
 
-1. Clone this repository:
 ```bash
-git clone https://github.com/your-username/repository-name.git
-
+git clone https://github.com/Ali-Rafique/DSA_Basic.git
+cd DSA_Basic
+g++ -std=c++17 -Wall -Wextra -pedantic p4.cpp -o diamond
+printf '3\n' | ./diamond
 ```
 
-
-
-```
-
-2. Navigate to the directory containing the file:
-   ```bash
-   cd repository-name
-
-```
-
-3. Compile the code using g++:
-```bash
-g++ candy_crush.cpp -o candy_crush
-
-```
-
-
-
-```
-
-4. Run the compiled executable:
-   ```bash
-./candy_crush
-
-```
-
+The last command supplies a sample integer through standard input. To enter
+a value yourself, run `./diamond` and type an integer followed by Enter.
