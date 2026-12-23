@@ -1,40 +1,35 @@
-//#include<iostream>
-//using namespace std;
-//int main()
-//{
-//    int num;
-//    int l_Digit, c_Digit;
-//    bool increasing = true;
-//
-//    cout << "Enter a positive number: ";
-//    cin >> num;
-//
-//    if (num < 0)
-//    {
-//        cout << "Invalid Input";
-//        return 0;
-//    }
-//
-//    l_Digit = num % 10;
-//    num = num / 10;
-//
-//    while (num > 0)
-//    {
-//        c_Digit = num % 10;
-//
-//        if (c_Digit >= l_Digit)
-//        {
-//            increasing = false;
-//        }
-//
-//        l_Digit = c_Digit;
-//        num = num / 10;
-//    }
-//
-//    if (increasing)
-//        cout << "Strictly Increasing Number";
-//    else
-//        cout << "Not a Strictly Increasing Number";
-//
-//    return 0;
-//}
+#include <iostream>
+#include <sstream>
+#include <string>
+
+// Compare decimal digits without converting the number to a fixed-width type.
+// O(n) time and O(1) extra space beyond the input string.
+bool strictlyIncreasing(const std::string& digits)
+{
+    // Leading zeros do not change the value of a number.
+    auto first = digits.find_first_not_of('0');
+    if (first == std::string::npos)
+        return true; // Zero is a single digit.
+
+    for (auto i = first + 1; i < digits.size(); ++i) {
+        if (digits[i] <= digits[i - 1])
+            return false;
+    }
+    return true;
+}
+
+int main()
+{
+    std::string line, digits, extra;
+    std::getline(std::cin, line);
+    std::istringstream input(line);
+    if (!(input >> digits) || input >> extra ||
+        digits.find_first_not_of("0123456789") != std::string::npos) {
+        std::cerr << "Enter one non-negative decimal integer.\n";
+        return 1;
+    }
+
+    std::cout << (strictlyIncreasing(digits) ? "Strictly Increasing Number"
+                                            : "Not a Strictly Increasing Number")
+              << '\n';
+}
