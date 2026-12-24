@@ -1,49 +1,30 @@
-//#include <iostream>
-//using namespace std;
-//int main()
-//{
-//	int num ;
-//	cout << "enter a number:";
-//	cin >> num;
-//	int orignalnum = num;
-//	int reversenum = 0;// num_reminder = 0, rev_reminder;
-//	int temp = num;
-//	//bool check = true;
-////	int realnum = num;
-//	//int ini = 0, count = 0; //orignal
-//	
-//	while (temp > 0) {
-//
-//		int digit = temp % 10;
-//		reversenum = (reversenum * 10) + digit;
-//		temp = temp / 10;
-//	}
-//	/*cout << "reversed :  " << ini;
-//	reversenum = ini;*/
-//
-//	int divisor = 1;
-//	while (orignalnum / divisor >= 10) {
-//		divisor = divisor % 10;
-//	}
-//	int count = 0;
-//	bool stillmatching = true;
-//	while(divisor > 0 && stillmatching==true) {
-//		int d1 = (orignalnum / divisor) % 10; 
-//		int d2 = (reversenum / divisor) % 10; 
-//		//orignalnum = orignalnum / 10;
-//		if(d1==d2) {
-//			count++;
-//			stillmatching = true;
-//		}
-//		else {
-//			stillmatching = false;
-//		}
-//		
-//		divisor = divisor / 10;
-//	} 
-//
-//	cout << "output : "<<count << endl;
-//
-//	return 0;
-//
-//}
+#include <iostream>
+#include <string>
+
+// Count the common prefix of a number and its reversal. For a palindrome
+// every position matches, including the middle digit of odd-length numbers.
+// O(n) time, O(1) extra space beyond the input.
+std::size_t matchingPrefix(const std::string& digits)
+{
+    const auto first = digits.find_first_not_of('0');
+    if (first == std::string::npos)
+        return 1; // All representations of zero have one significant digit.
+
+    const auto length = digits.size() - first;
+    std::size_t matched = 0;
+    while (matched < length &&
+           digits[first + matched] == digits[digits.size() - 1 - matched])
+        ++matched;
+    return matched;
+}
+
+int main()
+{
+    std::string digits;
+    if (!(std::cin >> digits) ||
+        digits.find_first_not_of("0123456789") != std::string::npos) {
+        std::cerr << "Enter a non-negative decimal integer.\n";
+        return 1;
+    }
+    std::cout << "output : " << matchingPrefix(digits) << '\n';
+}
