@@ -1,25 +1,23 @@
-#include<iostream>
-using namespace std;
+#include <cctype>
+#include <iostream>
+
 int main()
 {
-	int k=5 ;
-	cout << "enter k values";
-	cin >> k;
-	for (int i = 1; i <= 4; i++)
-	{
-		for (int j = 0; j < i; j++)
-		{
-			cout << " * "  ;
-			k++;
-		}
-		cout << endl;
-	}
-	for (int i = 5; i >= 1; i--)
-	{
-		for (int j = 0; j < i; j++)
-		{
-			cout << " *";
-		}
-		cout << endl;
-	}
+    // Limit output to 199 rows for this console exercise.
+    int k;
+    if (!(std::cin >> k) || k < 1 || k > 100 ||
+        (!std::cin.eof() && !std::isspace(std::cin.peek()))) {
+        std::cerr << "Enter a height from 1 to 100 for the top half.\n";
+        return 1;
+    }
+
+    // Mirror the upper half without repeating the widest row.
+    for (int row = 1; row < 2 * k; ++row) {
+        int width = row <= k ? row : 2 * k - row;
+        for (int space = width; space < k; ++space)
+            std::cout << ' ';
+        for (int star = 0; star < width; ++star)
+            std::cout << (star == 0 ? "*" : " *");
+        std::cout << '\n';
+    }
 }
