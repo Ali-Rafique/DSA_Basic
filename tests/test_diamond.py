@@ -33,7 +33,7 @@ class DiamondTest(unittest.TestCase):
                 self.assertEqual(result.stdout.splitlines(), upper + upper[-2::-1])
 
     def test_invalid_input(self):
-        for value in ("", "0", "-1", "101", "abc", "9" * 50):
+        for value in ("", "0", "-1", "101", "abc", "3.5", "2abc", "1e2", "9" * 50):
             with self.subTest(value=value):
                 result = self.draw(value)
                 self.assertNotEqual(result.returncode, 0)
